@@ -2,6 +2,7 @@ import type {
   PhysicsConfig,
   CameraConfig,
   OutputBufferType,
+  RendererType,
   SignedUrlResponse,
   UploadFile,
   UploadProgress,
@@ -31,6 +32,7 @@ export interface WorldUploadUrlsRequest {
   camera?: CameraConfig;
   permissions?: WorldPermissions;
   outputBufferType?: OutputBufferType;
+  renderer?: RendererType;
   /** 最初から置くアイテムの id（xrift.json の world.items） */
   items?: string[];
   contentHash: string;
@@ -78,6 +80,7 @@ export interface WorldUploadOptions {
   camera?: CameraConfig;
   permissions?: WorldPermissions;
   outputBufferType?: OutputBufferType;
+  renderer?: RendererType;
   /** 最初から置くアイテムの id（xrift.json の world.items） */
   items?: string[];
   onProgress?: (progress: UploadProgress) => void;

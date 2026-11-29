@@ -63,6 +63,7 @@ export class ItemsApi {
     const hashFiles = files.map((f) => ({ remotePath: f.remotePath, data: f.data }));
     const contentHash = await calculateContentHash(hashFiles, {
       permissions: options.permissions,
+      supportedRenderers: options.supportedRenderers,
     });
 
     // 3. fileSize 計算
@@ -80,6 +81,7 @@ export class ItemsApi {
         contentType: f.contentType,
       })),
       permissions: options.permissions,
+      supportedRenderers: options.supportedRenderers,
     };
 
     const urlsResponse = await this.getUploadUrls(itemId, uploadUrlsRequest);

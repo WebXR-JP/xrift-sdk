@@ -1,4 +1,9 @@
-import type { SignedUrlResponse, UploadFile, UploadProgress } from './common.js';
+import type {
+  RendererType,
+  SignedUrlResponse,
+  UploadFile,
+  UploadProgress,
+} from './common.js';
 
 export interface ItemPermissions {
   allowedDomains?: string[];
@@ -27,6 +32,7 @@ export interface ItemUploadUrlsRequest {
     contentType: string;
   }>;
   permissions?: ItemPermissions;
+  supportedRenderers?: RendererType[];
 }
 
 export interface ItemUploadUrlsResponse {
@@ -59,6 +65,7 @@ export interface ItemUploadOptions {
   description?: string;
   thumbnailPath?: string;
   permissions?: ItemPermissions;
+  supportedRenderers?: RendererType[];
   onProgress?: (progress: UploadProgress) => void;
 }
 
