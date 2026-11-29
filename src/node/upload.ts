@@ -144,6 +144,7 @@ export async function uploadWorldFromDirectory(
     camera: wc.camera,
     permissions: wc.permissions,
     outputBufferType: wc.outputBufferType,
+    renderer: wc.renderer,
     items: wc.items,
     onProgress: options.onProgress,
   });
@@ -174,6 +175,7 @@ export async function uploadItemFromDirectory(
     description: ic.description,
     thumbnailPath: ic.thumbnailPath,
     permissions: ic.permissions,
+    supportedRenderers: ic.supportedRenderers,
     onProgress: options.onProgress,
   });
 }

@@ -2,6 +2,7 @@ import type {
   PhysicsConfig,
   CameraConfig,
   OutputBufferType,
+  RendererType,
 } from './types/common.js';
 import type { WorldPermissions } from './types/worlds.js';
 import type { ItemPermissions } from './types/items.js';
@@ -21,6 +22,7 @@ export interface XriftWorldConfig {
   camera?: CameraConfig;
   permissions?: WorldPermissions;
   outputBufferType?: OutputBufferType;
+  renderer?: RendererType;
   /**
    * ワールドに最初から置くアイテム（<Item itemId>）の id の一覧。
    * ここに無い itemId は本番では読まれない（入室時の先読みと訪問者の解決がこの一覧から行われる）
@@ -36,6 +38,7 @@ export interface XriftItemConfig {
   thumbnailPath?: string;
   ignore: string[];
   permissions?: ItemPermissions;
+  supportedRenderers?: RendererType[];
 }
 
 export type XriftConfig = XriftWorldConfig | XriftItemConfig;
@@ -43,8 +46,40 @@ export type XriftConfig = XriftWorldConfig | XriftItemConfig;
 // --- Constants ---
 
 export const DEFAULT_IGNORE_PATTERNS = ['__federation_shared_*.js'];
+const VALID_RENDERER_TYPES: readonly RendererType[] = ['webgl', 'webgpu'];
 
 // --- Functions ---
+
+function isValidRendererType(value: unknown): value is RendererType {
+  return typeof value === 'string' && (VALID_RENDERER_TYPES as readonly string[]).includes(value);
+}
+
+function parseWorldRenderer(raw: unknown): RendererType | undefined {
+  if (raw === undefined) return undefined;
+  if (!isValidRendererType(raw)) {
+    throw new XriftSdkError('world.renderer must be "webgl" or "webgpu"');
+  }
+  return raw;
+}
+
+function parseItemSupportedRenderers(raw: unknown): RendererType[] | undefined {
+  if (raw === undefined) return undefined;
+  if (!Array.isArray(raw) || raw.length === 0) {
+    throw new XriftSdkError(
+      'item.supportedRenderers must be a non-empty array of "webgl" or "webgpu"',
+    );
+  }
+  const result: RendererType[] = [];
+  for (const value of raw) {
+    if (!isValidRendererType(value)) {
+      throw new XriftSdkError(
+        `item.supportedRenderers contains an invalid renderer: ${String(value)}`,
+      );
+    }
+    if (!result.includes(value)) result.push(value);
+  }
+  return result;
+}
 
 /**
  * world.items（最初から置くアイテムの id）を検証する。
@@ -117,6 +152,7 @@ export function parseWorldConfig(json: string): XriftWorldConfig {
     camera: obj.camera as CameraConfig | undefined,
     permissions: obj.permissions as WorldPermissions | undefined,
     outputBufferType: obj.outputBufferType as OutputBufferType | undefined,
+    renderer: parseWorldRenderer(obj.renderer),
     items: parseWorldItems(obj.items),
   };
 }
@@ -155,6 +191,7 @@ export function parseItemConfig(json: string): XriftItemConfig {
       typeof obj.thumbnailPath === 'string' ? obj.thumbnailPath : undefined,
     ignore: mergeIgnorePatterns(obj.ignore),
     permissions: obj.permissions as ItemPermissions | undefined,
+    supportedRenderers: parseItemSupportedRenderers(obj.supportedRenderers),
   };
 }
 

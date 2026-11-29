@@ -14,6 +14,8 @@ export interface CameraConfig {
 
 export type OutputBufferType = 'UnsignedByteType' | 'HalfFloatType' | 'FloatType';
 
+export type RendererType = 'webgl' | 'webgpu';
+
 export interface SignedUrlResponse {
   path: string;
   uploadUrl: string;
