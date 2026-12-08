@@ -22,7 +22,7 @@ describe('XriftClient', () => {
     expect(client).toBeDefined();
   });
 
-  it('worlds.upload sends renderer and includes it in contentHash', async () => {
+  it('worlds.upload sends engine and includes it in contentHash', async () => {
     const requests: Array<{ url: string; body?: string }> = [];
     vi.stubGlobal(
       'fetch',
@@ -51,15 +51,15 @@ describe('XriftClient', () => {
     const fileData = new TextEncoder().encode('world-js');
     const files = [{ remotePath: 'remoteEntry.js', size: fileData.byteLength, contentType: 'application/javascript', data: fileData }];
 
-    const resA = await client.worlds.upload(files, { worldId: 'w-1', name: 'W', renderer: 'webgpu' });
+    const resA = await client.worlds.upload(files, { worldId: 'w-1', name: 'W', engine: 'v2' });
     const resB = await client.worlds.upload(files, { worldId: 'w-1', name: 'W' });
 
     const uploadUrlsBody = JSON.parse(requests[0].body ?? '{}');
-    expect(uploadUrlsBody.renderer).toBe('webgpu');
+    expect(uploadUrlsBody.engine).toBe('v2');
     expect(resA.contentHash).not.toBe(resB.contentHash);
   });
 
-  it('items.upload sends supportedRenderers and includes it in contentHash', async () => {
+  it('items.upload sends supportedEngines and includes it in contentHash', async () => {
     const requests: Array<{ url: string; body?: string }> = [];
     vi.stubGlobal(
       'fetch',
@@ -88,11 +88,11 @@ describe('XriftClient', () => {
     const fileData = new TextEncoder().encode('item-js');
     const files = [{ remotePath: 'remoteEntry.js', size: fileData.byteLength, contentType: 'application/javascript', data: fileData }];
 
-    const resA = await client.items.upload(files, { itemId: 'i-1', name: 'I', supportedRenderers: ['webgpu'] });
+    const resA = await client.items.upload(files, { itemId: 'i-1', name: 'I', supportedEngines: ['v2'] });
     const resB = await client.items.upload(files, { itemId: 'i-1', name: 'I' });
 
     const uploadUrlsBody = JSON.parse(requests[0].body ?? '{}');
-    expect(uploadUrlsBody.supportedRenderers).toEqual(['webgpu']);
+    expect(uploadUrlsBody.supportedEngines).toEqual(['v2']);
     expect(resA.contentHash).not.toBe(resB.contentHash);
   });
 });

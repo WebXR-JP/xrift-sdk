@@ -38,7 +38,7 @@ describe('parseWorldConfig', () => {
         camera: { near: 0.1, far: 1000 },
         permissions: { allowedDomains: ['example.com'] },
         outputBufferType: 'HalfFloatType',
-        renderer: 'webgpu',
+        engine: 'v2',
       },
     });
 
@@ -53,16 +53,16 @@ describe('parseWorldConfig', () => {
     expect(config.camera).toEqual({ near: 0.1, far: 1000 });
     expect(config.permissions).toEqual({ allowedDomains: ['example.com'] });
     expect(config.outputBufferType).toBe('HalfFloatType');
-    expect(config.renderer).toBe('webgpu');
+    expect(config.engine).toBe('v2');
   });
 
-  it('should leave renderer undefined when omitted and reject invalid renderer', () => {
+  it('should leave engine undefined when omitted and reject invalid engine', () => {
     const omitted = parseWorldConfig(JSON.stringify({ world: { distDir: 'dist' } }));
-    expect(omitted.renderer).toBeUndefined();
+    expect(omitted.engine).toBeUndefined();
 
     expect(() =>
-      parseWorldConfig(JSON.stringify({ world: { distDir: 'dist', renderer: 'threejs' } })),
-    ).toThrow('world.renderer');
+      parseWorldConfig(JSON.stringify({ world: { distDir: 'dist', engine: 'threejs' } })),
+    ).toThrow('world.engine');
   });
 
   it('should default name to "Untitled" when title is missing', () => {
@@ -169,7 +169,7 @@ describe('parseItemConfig', () => {
         distDir: 'build',
         title: 'My Item',
         permissions: { allowedCodeRules: ['rule1'] },
-        supportedRenderers: ['webgl', 'webgpu', 'webgl'],
+        supportedEngines: ['v1', 'v2', 'v1'],
       },
     });
 
@@ -178,22 +178,22 @@ describe('parseItemConfig', () => {
     expect(config.distDir).toBe('build');
     expect(config.name).toBe('My Item');
     expect(config.permissions).toEqual({ allowedCodeRules: ['rule1'] });
-    expect(config.supportedRenderers).toEqual(['webgl', 'webgpu']);
+    expect(config.supportedEngines).toEqual(['v1', 'v2']);
   });
 
-  it('should leave supportedRenderers undefined when omitted and reject empty/invalid arrays', () => {
+  it('should leave supportedEngines undefined when omitted and reject empty/invalid arrays', () => {
     const omitted = parseItemConfig(JSON.stringify({ item: { distDir: 'build' } }));
-    expect(omitted.supportedRenderers).toBeUndefined();
+    expect(omitted.supportedEngines).toBeUndefined();
 
     expect(() =>
-      parseItemConfig(JSON.stringify({ item: { distDir: 'build', supportedRenderers: [] } })),
-    ).toThrow('item.supportedRenderers');
+      parseItemConfig(JSON.stringify({ item: { distDir: 'build', supportedEngines: [] } })),
+    ).toThrow('item.supportedEngines');
 
     expect(() =>
       parseItemConfig(
-        JSON.stringify({ item: { distDir: 'build', supportedRenderers: ['webgpu', 'invalid'] } }),
+        JSON.stringify({ item: { distDir: 'build', supportedEngines: ['v2', 'invalid'] } }),
       ),
-    ).toThrow('item.supportedRenderers');
+    ).toThrow('item.supportedEngines');
   });
 
   it('should throw on invalid JSON', () => {

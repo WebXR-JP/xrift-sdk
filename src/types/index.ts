@@ -2,7 +2,7 @@ export type {
   PhysicsConfig,
   CameraConfig,
   OutputBufferType,
-  RendererType,
+  EngineVersion,
   SignedUrlResponse,
   FileData,
   UploadFile,

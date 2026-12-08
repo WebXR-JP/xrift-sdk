@@ -66,7 +66,7 @@ export class WorldsApi {
       camera: options.camera,
       permissions: options.permissions,
       outputBufferType: options.outputBufferType,
-      renderer: options.renderer,
+      engine: options.engine,
       // 置くアイテムが変われば別の版（同じ contentHash の版を使い回すとアイテムの変更が載らない）
       items: options.items,
     });
@@ -83,7 +83,7 @@ export class WorldsApi {
       camera: options.camera,
       permissions: options.permissions,
       outputBufferType: options.outputBufferType,
-      renderer: options.renderer,
+      engine: options.engine,
       items: options.items,
       contentHash,
       fileSize,

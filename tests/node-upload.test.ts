@@ -127,10 +127,10 @@ describe('uploadWorldFromDirectory', () => {
     expect(uploadOptions.description).toBe('A test');
   });
 
-  it('should pass renderer option from xrift.json to worlds.upload', async () => {
+  it('should pass engine option from xrift.json to worlds.upload', async () => {
     await writeFile(
       join(tmpDir, 'xrift.json'),
-      JSON.stringify({ world: { distDir: './dist', title: 'W', renderer: 'webgpu' } }),
+      JSON.stringify({ world: { distDir: './dist', title: 'W', engine: 'v2' } }),
     );
     await mkdir(join(tmpDir, 'dist'));
     await writeFile(join(tmpDir, 'dist', 'remoteEntry.js'), 'world');
@@ -139,7 +139,7 @@ describe('uploadWorldFromDirectory', () => {
     const mockClient = vi.mocked(XriftClient).mock.results[0]
       .value as ReturnType<typeof XriftClient>;
     const options = vi.mocked(mockClient.worlds.upload).mock.calls[0][1];
-    expect(options.renderer).toBe('webgpu');
+    expect(options.engine).toBe('v2');
   });
 
   it('should filter out ignored files', async () => {
@@ -249,7 +249,7 @@ describe('uploadItemFromDirectory', () => {
         title: 'Test Item',
         description: 'An item',
         permissions: { allowedDomains: ['example.com'] },
-        supportedRenderers: ['webgl', 'webgpu'],
+        supportedEngines: ['v1', 'v2'],
       },
     };
     await writeFile(join(tmpDir, 'xrift.json'), JSON.stringify(config));
@@ -265,7 +265,7 @@ describe('uploadItemFromDirectory', () => {
     expect(options.name).toBe('Test Item');
     expect(options.description).toBe('An item');
     expect(options.permissions).toEqual({ allowedDomains: ['example.com'] });
-    expect(options.supportedRenderers).toEqual(['webgl', 'webgpu']);
+    expect(options.supportedEngines).toEqual(['v1', 'v2']);
   });
 
   it('should throw when config type is world', async () => {

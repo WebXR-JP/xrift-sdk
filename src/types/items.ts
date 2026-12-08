@@ -1,5 +1,5 @@
 import type {
-  RendererType,
+  EngineVersion,
   SignedUrlResponse,
   UploadFile,
   UploadProgress,
@@ -32,7 +32,7 @@ export interface ItemUploadUrlsRequest {
     contentType: string;
   }>;
   permissions?: ItemPermissions;
-  supportedRenderers?: RendererType[];
+  supportedEngines?: EngineVersion[];
 }
 
 export interface ItemUploadUrlsResponse {
@@ -65,7 +65,7 @@ export interface ItemUploadOptions {
   description?: string;
   thumbnailPath?: string;
   permissions?: ItemPermissions;
-  supportedRenderers?: RendererType[];
+  supportedEngines?: EngineVersion[];
   onProgress?: (progress: UploadProgress) => void;
 }
 
