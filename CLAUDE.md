@@ -22,6 +22,10 @@ npm test             # vitest run
 npm run test:watch   # vitest (watch mode)
 ```
 
+## リリース
+
+Changesets と GitHub Actions で公開する。`version` を手で上げたり、手元で `npm publish` したりしない。手順は README の「リリース（Changesets）」。
+
 ## ディレクトリ構造
 
 ```
