@@ -5,6 +5,8 @@ export interface PhysicsConfig {
   allowFly?: boolean;
   /** この高さ（Y）を下回るとリスポーンする（デフォルト: -10） */
   respawnThreshold?: number;
+  /** 歩く速さ（m/s、1〜15。デフォルト: 5）。ダッシュは常にこの 1.5 倍になる */
+  moveSpeed?: number;
 }
 
 export interface CameraConfig {
