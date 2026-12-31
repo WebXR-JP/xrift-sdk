@@ -1,5 +1,11 @@
 # @xrift/sdk
 
+## 0.3.0
+
+### Minor Changes
+
+- 4664c40: `PhysicsConfig` に `moveSpeed` を足す。ワールドごとに歩く速さ（m/s、1〜15、既定 5）を決められる。ダッシュは常にその 1.5 倍になる
+
 ## 0.2.2
 
 ### Patch Changes
